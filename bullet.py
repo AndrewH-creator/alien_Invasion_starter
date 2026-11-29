@@ -4,7 +4,8 @@ Program Name: Pixel Space Invasion - Track 2
 Author: Andrew Hissong
 Purpose: Create, display, and move custom retro pixel laser
          projectiles fired by the player's spaceship.
-Date Updated: November 14, 2026
+Starter Code Links: https://github.com/AndrewH-creator/alien_Invasion_starter
+Date Updated: November 28, 2026
 """
 
 import pygame
@@ -27,8 +28,10 @@ class Bullet(Sprite):
         self.screen = game.screen
         self.settings = game.settings
 
-        # Load the custom laser image using the pathlib asset path
-        self.image = pygame.image.load(self.settings.bullet_file)
+        # Load the custom laser image using pathlib
+        self.image = pygame.image.load(
+            self.settings.bullet_file
+        ).convert_alpha()
 
         # Resize the laser to the configured dimensions
         self.image = pygame.transform.scale(
@@ -47,7 +50,7 @@ class Bullet(Sprite):
         """Move the laser upward according to the configured speed."""
 
         self.y -= self.settings.bullet_speed
-        self.rect.y = self.y
+        self.rect.y = int(self.y)
 
     def draw_bullet(self) -> None:
         """Draw the custom laser image at its current position."""
