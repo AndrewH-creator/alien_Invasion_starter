@@ -4,7 +4,8 @@ Program Name: Pixel Space Invasion - Track 2
 Author: Andrew Hissong
 Purpose: Manage the custom spaceship, including its image,
          position, movement, laser firing, and collision detection.
-Date Updated: November 14, 2026
+Starter Code Links: https://github.com/AndrewH-creator/alien_Invasion_starter
+Date Updated: November 28, 2026
 """
 
 import pygame
@@ -28,8 +29,10 @@ class Ship:
         self.screen = game.screen
         self.boundaries = self.screen.get_rect()
 
-        # Load the custom spaceship image from settings.py
-        self.image = pygame.image.load(self.settings.ship_file)
+        # Load the custom spaceship image
+        self.image = pygame.image.load(
+            self.settings.ship_file
+        ).convert_alpha()
 
         # Resize the spaceship to its configured dimensions
         self.image = pygame.transform.scale(
@@ -48,7 +51,7 @@ class Ship:
         # Connect the ship to its laser arsenal
         self.arsenal = arsenal
 
-    def _center_ship(self):
+    def _center_ship(self) -> None:
         """Position the spaceship at the bottom center of the screen."""
 
         self.rect.midbottom = self.boundaries.midbottom
@@ -59,22 +62,29 @@ class Ship:
 
         self._update_ship_movement()
 
-    def _update_ship_movement(self):
+    def _update_ship_movement(self) -> None:
         """Move the spaceship horizontally within screen boundaries."""
 
-        # Get the configured movement speed
         temp_speed = self.settings.ship_speed
 
-        # Move right without leaving the screen
-        if self.moving_right and self.rect.right < self.boundaries.right:
+        # Move the spaceship horizontally
+        if self.moving_right:
             self.x += temp_speed
 
-        # Move left without leaving the screen
-        if self.moving_left and self.rect.left > self.boundaries.left:
+        if self.moving_left:
             self.x -= temp_speed
 
+        # Prevent the spaceship from leaving the screen
+        self.x = max(
+            self.boundaries.left,
+            min(
+                self.x,
+                self.boundaries.right - self.rect.width
+            )
+        )
+
         # Update the ship rectangle
-        self.rect.x = self.x
+        self.rect.x = int(self.x)
 
     def draw(self) -> None:
         """Draw the custom spaceship image on the game screen."""
@@ -86,14 +96,9 @@ class Ship:
 
         self.arsenal.fire_bullet()
 
-    def check_collisions(self, other_group):
-        """Detect collisions and reset the ship position if hit.
+    def check_collisions(self, other_group) -> bool:
+        """Return True when the spaceship collides with an alien."""
 
-        This method is reserved for Milestone 2 gameplay.
-        """
-
-        if pygame.sprite.spritecollideany(self, other_group):
-            self._center_ship()
-            return True
-
-        return False
+        return pygame.sprite.spritecollideany(
+            self, other_group
+        ) is not None
