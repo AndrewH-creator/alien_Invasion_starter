@@ -114,7 +114,7 @@ Changes are committed throughout development to document progress across each mi
 
 **Milestone 1 Demo:** https://youtu.be/NHu4Z5suBHA
 
-**Milestone 2 Demo:** Coming soon
+**Milestone 2 Demo:** (https://youtu.be/yJqsb54SZio)
 
 **Final Project Demo:** Coming soon
 
