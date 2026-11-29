@@ -3,13 +3,12 @@
 Program Name: Pixel Space Invasion - Track 2
 Author: Andrew Hissong
 Purpose: Store game configuration settings, custom asset paths,
-         player movement values, bullet properties, and settings
-         for later milestones.
-Date Updated: November 14, 2026
+         player movement, alien fleet formation, and visual effects.
+Starter Code Links: https://github.com/AndrewH-creator/alien_Invasion_starter
+Date Updated: November 28, 2026
 """
 
 from pathlib import Path
-import json
 
 
 class Settings:
@@ -27,7 +26,7 @@ class Settings:
         # Locate assets using pathlib for cross-platform support
         assets = Path(__file__).resolve().parent / 'Assets'
         images = assets / 'images'
-        sounds = assets / 'Sound'
+        sounds = assets / 'sound'
 
         # Custom retro pixel background and spaceship
         self.bg_file = images / 'space.png'
@@ -48,11 +47,22 @@ class Settings:
         self.laser_sound = sounds / 'laserLarge_000.ogg'
         self.impact_sound = sounds / 'explosionCrunch_001.ogg'
 
-        # Alien settings for Milestone 2
+        # Custom alien asset
         self.alien_file = images / 'enemy_01.png'
         self.alien_w = 64
         self.alien_h = 64
-        self.fleet_speed = 2
+
+        # V-shaped fleet formation
+        self.fleet_rows = 5
+        self.fleet_spacing_x = 90
+        self.fleet_spacing_y = 65
+        self.fleet_start_y = 50
+
+        # Pixel explosion visual effect
+        self.explosion_duration = 350
+        self.explosion_color = (255, 150, 30)
+        self.explosion_inner_color = (255, 240, 100)
+        self.explosion_size = 40
 
         # Button settings for Final Submission
         self.button_w = 200
@@ -71,6 +81,8 @@ class Settings:
             / 'PressStart2P-Regular.ttf'
         )
 
+        self.initialize_dynamic_settings()
+
     def initialize_dynamic_settings(self) -> None:
         """Initialize player, bullet, and fleet gameplay settings."""
 
@@ -84,7 +96,7 @@ class Settings:
         self.bullet_speed = 7
         self.bullet_amount = 5
 
-        # Fleet settings for Milestone 2
+        # Alien fleet movement
         self.fleet_speed = 2
         self.fleet_drop_speed = 40
         self.fleet_direction = 1
