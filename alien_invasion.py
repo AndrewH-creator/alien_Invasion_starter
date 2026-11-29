@@ -15,6 +15,7 @@ from settings import Settings
 from ship import Ship
 from arsenal import Arsenal
 from alien_fleet import AlienFleet
+from game_stats import GameStats
 
 # Final Submission features remain disabled.
 # from button import Button
@@ -55,7 +56,7 @@ class AlienInvasion:
         self.clock = pygame.time.Clock()
 
         # Track player lives without activating the HUD
-        self.ships_left = self.settings.starting_ship_count
+        self.game_stats = GameStats(self)
 
         # Initialize custom sound effects
         pygame.mixer.init()
@@ -216,14 +217,16 @@ class AlienInvasion:
     def _check_game_status(self) -> None:
         """Remove a player life and determine whether the game ends."""
 
-        self.ships_left -= 1
+        self.game_stats.lose_ship()
 
         self._create_explosion(self.ship.rect.center)
         self.impact_sound.play()
 
-        print(f"Ships remaining: {self.ships_left}")
+        print(
+            f"Ships remaining: {self.game_stats.ships_left}"
+        )
 
-        if self.ships_left > 0:
+        if not self.game_stats.is_game_over():
             self._reset_level()
             self.ship._center_ship()
 
