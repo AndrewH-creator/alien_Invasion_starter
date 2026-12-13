@@ -57,7 +57,7 @@ class Settings:
         self.fleet_rows = 5
         self.fleet_spacing_x = 90
         self.fleet_spacing_y = 65
-        self.fleet_start_y = 50
+        self.fleet_start_y = 110
 
         # Pixel explosion visual effect
         self.explosion_duration = 350

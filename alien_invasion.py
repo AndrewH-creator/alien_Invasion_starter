@@ -19,7 +19,7 @@ from game_stats import GameStats
 
 # Final Submission features remain disabled.
 from button import Button
-# from hud import HUD
+from hud import HUD
 
 
 class AlienInvasion:
@@ -84,6 +84,7 @@ class AlienInvasion:
 
         # Initialize the main menu Play button.
         self.play_button = Button(self, 'PLAY')
+        self.HUD = HUD(self)
         # Initialize menu fonts
         self.title_font = pygame.font.Font(
             self.settings.font_file,
@@ -385,7 +386,9 @@ class AlienInvasion:
         # Draw active pixel explosions
         self._draw_explosions()
 
-        if not self.game_active:
+        if self.game_active:
+            self.HUD.draw()
+        else:
             self._draw_menu()
 
         pygame.display.flip()
