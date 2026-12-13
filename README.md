@@ -1,114 +1,129 @@
-
 # Pixel Space Invasion — Track 2: Custom Game Assets
 
 ## Project Overview
 
-Pixel Space Invasion is a 2D space shooter created using Python and Pygame. This project builds upon the original Alien Invasion tutorial game.
+Pixel Space Invasion is a 2D arcade-style space game created using Python and Pygame. This project builds upon the original Alien Invasion starter game.
 
-I selected **Track 2: Custom Game Assets** to transform the original game into a retro pixel-themed space shooter with custom graphics, sound effects, animations, and an updated user interface.
+I selected Track 2: Custom Game Assets to transform the original game into a retro pixel-themed experience with custom graphics, sound effects, visual effects, music, and a redesigned user interface.
 
-## Milestone 1 — Core Player Assets & Theme
+**Developer:** Andrew Hissong
 
-For Milestone 1, I customized the following game elements:
+**Project Branch:** track_2_assets
 
-- **Spaceship:** Replaced the original ship with a retro pixel-style spaceship.
-- **Background:** Added a custom space background.
-- **Laser:** Replaced the original bullet graphic with a custom laser image.
-- **Laser Sound:** Added a custom laser firing sound.
-- **Game Caption:** Changed the window title to "Pixel Space Invasion - Track 2."
+## Milestone 1 — Core Player Assets and Theme
 
-The player can move left and right using the arrow keys and fire lasers using the spacebar.
+- Custom retro pixel spaceship
+- Custom space background
+- Custom laser graphic
+- Custom laser firing sound
+- Updated game window title
+- Player movement and firing functionality
 
-## Milestone 2 — Fleet, Collisions & Visual Polish
+### Milestone 1 Demo
 
-For Milestone 2, I expanded the game with the following features:
+https://youtu.be/NHu4Z5suBHA
 
-- **Custom Aliens:** Replaced the original alien graphics with custom retro pixel-style enemies.
-- **Unique Fleet Formation:** Replaced the rectangular fleet with a V-shaped formation consisting of nine aliens.
-- **Fleet Movement:** Aliens move horizontally, reverse direction at screen edges, and move downward.
-- **Collision Detection:** Lasers destroy aliens when they collide.
-- **Explosion Sound:** Added a custom explosion sound when an alien is destroyed.
-- **Visual Effects:** Created an animated orange and yellow pixel-style explosion effect.
-- **Player Lives:** The player starts with three lives and loses a life when an alien collides with the spaceship or reaches the bottom of the screen.
-- **Difficulty Progression:** The fleet and player movement speeds increase after an entire fleet is destroyed.
-- **Game Over:** Gameplay stops when the player loses all three lives.
-- **Screen Boundaries:** Improved spaceship movement to prevent the player from leaving the screen.
-- **Documentation:** Updated file headers, class docstrings, and method docstrings.
+## Milestone 2 — Alien Assets and Visual Effects
 
-The custom fleet formation, alien graphics, explosion effects, and sound effects continue to support the retro pixel space theme established in Milestone 1.
+- Custom alien graphics
+- Unique V-shaped alien fleet formation
+- Custom pixel explosion visual effects
+- Custom explosion sound effects
+- Alien fleet movement and collision detection
 
-The HUD, scoring system, and Play button remain disabled until the Final Submission.
+### Milestone 2 Demo
 
-## Game Controls
+https://youtu.be/yJqsb54SZio
 
-| Key | Action |
+## Final Project — User Interface and Audio
+
+The final project introduces a complete retro arcade interface and game-state management system.
+
+### User Interface
+
+- Redesigned main menu
+- Custom Play button with mouse hover effects
+- Redesigned game-over screen
+- Play Again functionality
+- Press Start 2P title font
+- Courier New web-safe UI font with a monospace fallback
+- Custom cyan and dark-blue color scheme
+
+### Heads-Up Display
+
+- Live player score
+- Persistent high score
+- Current level
+- Remaining player lives
+- Automatic updates during gameplay
+
+### Audio
+
+- Custom button click sound
+- Continuous looping background music during gameplay
+- Looping game-over music
+- Automatic music transitions between game states
+- Custom laser and explosion sound effects
+
+### Game State Logic
+
+The game begins on the main menu and waits for the player to click Play. Once gameplay begins, the player can move, fire lasers, earn points, and progress through increasingly difficult levels.
+
+When the player loses all remaining lives, gameplay stops and the game-over screen appears. Background music is replaced with game-over music.
+
+Clicking Play Again resets the player's score, lives, level, and difficulty while preserving the saved high score.
+
+## Controls
+
+| Control | Action |
 |---|---|
-| Left Arrow | Move spaceship left |
-| Right Arrow | Move spaceship right |
+| Left Arrow | Move left |
+| Right Arrow | Move right |
 | Spacebar | Fire laser |
+| Left Mouse Click | Select Play or Play Again |
 | Q | Quit game |
 
-## Running the Game
+## Installation and Running
 
-1. Install Python.
-2. Clone or download the GitHub repository.
-3. Open the project in VS Code.
-4. Switch to the `track_2_assets` branch.
-5. Install dependencies using `python -m pip install -r requirements.txt`.
-6. Run the game using `python alien_invasion.py`.
+Clone the repository:
 
-## Custom Assets
+```bash
+git clone -b track_2_assets https://github.com/AndrewH-creator/alien_Invasion_starter.git
+```
 
-| Asset | Filename |
-|---|---|
-| Space Background | space.png |
-| Spaceship | ship_0000.png |
-| Laser | bullet_01.png |
-| Alien | enemy_01.png |
-| Laser Sound | laserLarge_000.ogg |
-| Explosion Sound | explosionCrunch_001.ogg |
-| Retro Pixel Font | PressStart2P-Regular.ttf |
+Navigate to the project directory:
 
-The retro pixel font is reserved for the redesigned user interface in the Final Submission.
+```bash
+cd alien_Invasion_starter
+```
 
-All asset paths are managed using Python's pathlib library for cross-platform compatibility.
+Install the required dependency:
 
-## Project Files
+```bash
+python -m pip install -r requirements.txt
+```
 
-| File | Purpose |
-|---|---|
-| alien_invasion.py | Main game loop, collisions, and visual effects |
-| settings.py | Game configuration and asset paths |
-| ship.py | Spaceship movement and collision detection |
-| bullet.py | Custom laser projectiles |
-| arsenal.py | Laser management |
-| alien.py | Custom alien sprites and movement |
-| alien_fleet.py | V-shaped fleet formation and management |
-| game_stats.py | Player lives and game statistics |
-| button.py | Play button for Final Submission |
-| hud.py | Heads-up display for Final Submission |
-| requirements.txt | Required Python dependencies |
-| .gitignore | Excludes temporary and unnecessary files |
+Run the game:
 
-## Final Submission — Complete Thematic Reskin & UI Redesign
+```bash
+python alien_invasion.py
+```
 
-Planned improvements include:
+## Technologies Used
 
-- Redesigned Play button
-- Redesigned HUD and scoring layout
-- Custom retro pixel fonts
-- Button click sound effects
-- Continuous background music during gameplay
-- Game-over music
-- Active and inactive game states
-- Game restart functionality
-- Final gameplay testing and documentation
+- Python
+- Pygame Community Edition
+- Git and GitHub
+- JSON
+- Pathlib
+- Custom PNG graphics
+- OGG audio files
 
-## Version Control
 
-All custom asset development is maintained on the `track_2_assets` branch of the original Alien Invasion GitHub repository.
 
-Changes are committed throughout development to document progress across each milestone.
+## Conclusion
+
+This project demonstrates custom asset integration, object-oriented programming, event handling, persistent data storage, audio management, game-state logic, and user interface design. The final version combines the original game mechanics with a customized retro arcade experience.
 
 ## Demo Videos
 
@@ -116,8 +131,6 @@ Changes are committed throughout development to document progress across each mi
 
 **Milestone 2 Demo:** (https://youtu.be/yJqsb54SZio)
 
-**Final Project Demo:** Coming soon
+**Final Project Demo:** 
 
-## Asset Credits
 
-Custom asset filenames and their original source links are documented separately in the project's asset credits file.
