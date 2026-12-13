@@ -131,6 +131,6 @@ This project demonstrates custom asset integration, object-oriented programming,
 
 **Milestone 2 Demo:** (https://youtu.be/yJqsb54SZio)
 
-**Final Project Demo:** 
+**Final Project Demo:** https://youtu.be/iWQkVW5SOqg
 
 
