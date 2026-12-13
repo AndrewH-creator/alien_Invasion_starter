@@ -28,16 +28,16 @@ class GameStats:
         self.max_score = 0
         self.hi_score = 0
 
-        # Final Submission: saved score loading remains disabled.
-        # self.init_saved_scores()
+        self.init_saved_scores()
 
         self.reset_stats()
 
     def reset_stats(self) -> None:
-        """Reset player lives and prepare future scoring values."""
+        """Reset statistics for a new game."""
 
         self.ships_left = self.settings.starting_ship_count
         self.score = 0
+        self.max_score = 0
         self.level = 1
 
     def lose_ship(self) -> None:
@@ -105,10 +105,11 @@ class GameStats:
         )
 
     def _update_hi_score(self) -> None:
-        """Update the high score when the current score exceeds it."""
+        """Update and save a new high score."""
 
         if self.score > self.hi_score:
             self.hi_score = self.score
+            self.save_scores()
 
     def update_level(self) -> None:
         """Increase the current game level by one."""
