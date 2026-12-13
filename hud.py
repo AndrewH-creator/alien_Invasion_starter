@@ -21,12 +21,22 @@ class HUD:
         self.screen = game.screen
         self.game_stats = game.game_stats
 
-        self.label_font = pygame.font.Font(
-            self.settings.font_file, 14
+        self.label_font = pygame.font.SysFont(
+            [
+                self.settings.ui_font_name,
+                self.settings.fallback_font_name
+            ],
+            18,
+            bold=True
         )
 
-        self.value_font = pygame.font.Font(
-            self.settings.font_file, 20
+        self.value_font = pygame.font.SysFont(
+            [
+                self.settings.ui_font_name,
+                self.settings.fallback_font_name
+            ],
+            28,
+            bold=True
         )
 
         self.panel_height = 80

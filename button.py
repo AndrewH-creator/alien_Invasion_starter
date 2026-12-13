@@ -18,9 +18,13 @@ class Button:
         self.settings = game.settings
         self.boundaries = self.screen.get_rect()
 
-        self.font = pygame.font.Font(
-            self.settings.font_file,
-            self.settings.button_font_size
+        self.font = pygame.font.SysFont(
+            [
+                self.settings.ui_font_name,
+                self.settings.fallback_font_name
+            ],
+            self.settings.button_font_size,
+            bold=True
         )
 
         self.rect = pygame.Rect(

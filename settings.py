@@ -83,6 +83,9 @@ class Settings:
         self.HUD_font_size = 20
         self.title_font_size = 40
         self.subtitle_font_size = 18
+        # Web-safe font preferences
+        self.ui_font_name = "Courier New"
+        self.fallback_font_name = "monospace"
 
         # Custom retro pixel font
         self.font_file = (

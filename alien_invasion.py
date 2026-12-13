@@ -91,9 +91,13 @@ class AlienInvasion:
             self.settings.title_font_size
         )
 
-        self.subtitle_font = pygame.font.Font(
-            self.settings.font_file,
-            self.settings.subtitle_font_size
+        self.subtitle_font = pygame.font.SysFont(
+            [
+                self.settings.ui_font_name,
+                self.settings.fallback_font_name
+            ],
+            self.settings.subtitle_font_size,
+            bold=True
         )
 
     def run_game(self) -> None:
