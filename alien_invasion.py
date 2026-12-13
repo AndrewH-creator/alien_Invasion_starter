@@ -84,6 +84,16 @@ class AlienInvasion:
 
         # Initialize the main menu Play button.
         self.play_button = Button(self, 'PLAY')
+        # Initialize menu fonts
+        self.title_font = pygame.font.Font(
+            self.settings.font_file,
+            self.settings.title_font_size
+        )
+
+        self.subtitle_font = pygame.font.Font(
+            self.settings.font_file,
+            self.settings.subtitle_font_size
+        )
 
     def run_game(self) -> None:
         """Run the main Milestone 2 game loop."""
@@ -278,6 +288,85 @@ class AlienInvasion:
         self.arsenal.bullets.empty()
         self.alien_fleet.create_fleet()
 
+
+
+    def _draw_menu(self) -> None:
+        """Draw the main menu or game-over screen."""
+
+        overlay = pygame.Surface(
+            (self.settings.screen_w,
+             self.settings.screen_h),
+            pygame.SRCALPHA
+        )
+
+        overlay.fill((0, 0, 15, 185))
+        self.screen.blit(overlay, (0, 0))
+
+        center_x = self.settings.screen_w // 2
+        center_y = self.settings.screen_h // 2
+
+        if self.game_over:
+            title = "GAME OVER"
+            title_color = self.settings.game_over_color
+
+            subtitle = (
+                f"FINAL SCORE: {self.game_stats.score}"
+            )
+
+            self.play_button._prep_msg("PLAY AGAIN")
+
+        else:
+            title = "PIXEL SPACE INVASION"
+            title_color = self.settings.title_color
+            subtitle = "RETRO ARCADE EDITION"
+
+            self.play_button._prep_msg("PLAY")
+
+        title_image = self.title_font.render(
+            title, True, title_color
+        )
+
+        title_rect = title_image.get_rect(
+            center=(center_x, center_y - 130)
+        )
+
+        self.screen.blit(title_image, title_rect)
+
+        subtitle_image = self.subtitle_font.render(
+            subtitle, True,
+            self.settings.subtitle_color
+        )
+
+        subtitle_rect = subtitle_image.get_rect(
+            center=(center_x, center_y - 65)
+        )
+
+        self.screen.blit(subtitle_image, subtitle_rect)
+
+        controls = [
+            "LEFT / RIGHT - MOVE",
+            "SPACE - FIRE",
+            "Q - QUIT"
+        ]
+
+        for index, control in enumerate(controls):
+            image = self.subtitle_font.render(
+                control, True,
+                self.settings.text_color
+            )
+
+            rect = image.get_rect(
+                center=(
+                    center_x,
+                    center_y + 155 + index * 35
+                )
+            )
+
+            self.screen.blit(image, rect)
+
+        self.play_button.draw()
+
+
     def _update_screen(self) -> None:
         """Draw the background, player, lasers, aliens, and effects."""
 
@@ -297,7 +386,7 @@ class AlienInvasion:
         self._draw_explosions()
 
         if not self.game_active:
-            self.play_button.draw()
+            self._draw_menu()
 
         pygame.display.flip()
 

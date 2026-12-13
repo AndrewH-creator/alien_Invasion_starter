@@ -3,9 +3,10 @@
 Program Name: Pixel Space Invasion - Track 2
 Author: Andrew Hissong
 Purpose: Store game configuration settings, custom asset paths,
-         player movement, alien fleet formation, and visual effects.
+         player movement, alien fleet formation, visual effects,
+         and redesigned user interface settings.
 Starter Code Links: https://github.com/AndrewH-creator/alien_Invasion_starter
-Date Updated: November 28, 2026
+Date Updated: December 13, 2026
 """
 
 from pathlib import Path
@@ -35,7 +36,7 @@ class Settings:
         # Difficulty settings
         self.difficulty_scale = 1.1
 
-        # Score storage for later milestones
+        # Persistent high score storage
         self.scores_file = assets / 'files' / 'scores.json'
 
         # Spaceship dimensions
@@ -64,15 +65,24 @@ class Settings:
         self.explosion_inner_color = (255, 240, 100)
         self.explosion_size = 40
 
-        # Button settings for Final Submission
-        self.button_w = 200
-        self.button_h = 50
-        self.button_color = (0, 135, 50)
+        # Redesigned retro button settings
+        self.button_w = 300
+        self.button_h = 70
+        self.button_color = (15, 30, 60)
+        self.button_hover_color = (30, 80, 120)
+        self.button_border_color = (0, 220, 255)
 
-        # Text and HUD settings for Final Submission
+        # Retro user interface colors
         self.text_color = (255, 255, 255)
-        self.button_font_size = 32
+        self.title_color = (0, 220, 255)
+        self.subtitle_color = (180, 200, 230)
+        self.game_over_color = (255, 80, 80)
+
+        # User interface font sizes
+        self.button_font_size = 24
         self.HUD_font_size = 20
+        self.title_font_size = 40
+        self.subtitle_font_size = 18
 
         # Custom retro pixel font
         self.font_file = (
