@@ -18,7 +18,7 @@ from alien_fleet import AlienFleet
 from game_stats import GameStats
 
 # Final Submission features remain disabled.
-# from button import Button
+from button import Button
 # from hud import HUD
 
 
@@ -52,7 +52,8 @@ class AlienInvasion:
 
         # Initialize game controls
         self.running = True
-        self.game_active = True
+        self.game_active = False
+        self.game_over = False
         self.clock = pygame.time.Clock()
 
         # Track player lives without activating the HUD
@@ -81,9 +82,8 @@ class AlienInvasion:
         # Store active explosion visual effects
         self.explosions = []
 
-        # Final Submission features remain disabled.
-        # self.HUD = HUD(self)
-        # self.play_button = Button(self, 'Play')
+        # Initialize the main menu Play button.
+        self.play_button = Button(self, 'PLAY')
 
     def run_game(self) -> None:
         """Run the main Milestone 2 game loop."""
@@ -236,8 +236,41 @@ class AlienInvasion:
 
         else:
             self.game_active = False
+            self.game_over = True
+
             self.arsenal.bullets.empty()
+            self.game_stats.save_scores()
+
+            self.ship.moving_left = False
+            self.ship.moving_right = False
+
+            pygame.mouse.set_visible(True)
+
             print("GAME OVER")
+
+
+    def _start_game(self) -> None:
+        """Start a new game and reset gameplay settings."""
+
+        self.settings.initialize_dynamic_settings()
+        self.game_stats.reset_stats()
+
+        self.arsenal.bullets.empty()
+        self.explosions.clear()
+
+        self.alien_fleet.create_fleet()
+        self.ship._center_ship()
+
+        self.ship.moving_left = False
+        self.ship.moving_right = False
+
+        self.game_over = False
+        self.game_active = True
+
+        pygame.mouse.set_visible(False)
+
+
+
 
     def _reset_level(self) -> None:
         """Clear remaining lasers and create a new alien fleet."""
@@ -263,15 +296,13 @@ class AlienInvasion:
         # Draw active pixel explosions
         self._draw_explosions()
 
-        # Final Submission HUD and Play button remain disabled.
-        # self.HUD.draw()
-        # if not self.game_active:
-        #     self.play_button.draw()
+        if not self.game_active:
+            self.play_button.draw()
 
         pygame.display.flip()
 
     def _check_events(self) -> None:
-        """Handle keyboard input and window events."""
+        """Handle keyboard, mouse, and window events."""
 
         for event in pygame.event.get():
 
@@ -283,6 +314,12 @@ class AlienInvasion:
 
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
+
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                if event.button == 1:
+                    if not self.game_active:
+                        if self.play_button.check_clicked(event.pos):
+                            self._start_game()
 
     def _check_keyup_events(self, event) -> None:
         """Stop spaceship movement when movement keys are released."""
