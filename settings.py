@@ -47,6 +47,15 @@ class Settings:
         self.bullet_file = images / 'bullet_01.png'
         self.laser_sound = sounds / 'laserLarge_000.ogg'
         self.impact_sound = sounds / 'explosionCrunch_001.ogg'
+        # Final project audio assets
+        self.button_sound = sounds / 'button_click.ogg'
+        self.background_music = sounds / 'background_music.ogg'
+        self.game_over_music = sounds / 'game_over_music.ogg'
+
+        # Audio volume settings
+        self.button_volume = 0.7
+        self.music_volume = 0.4
+        self.game_over_volume = 0.5
 
         # Custom alien asset
         self.alien_file = images / 'enemy_01.png'

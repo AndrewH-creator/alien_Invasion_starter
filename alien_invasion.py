@@ -71,6 +71,14 @@ class AlienInvasion:
             self.settings.impact_sound
         )
         self.impact_sound.set_volume(0.8)
+        # Initialize menu button sound
+        self.button_sound = pygame.mixer.Sound(
+            self.settings.button_sound
+        )
+
+        self.button_sound.set_volume(
+            self.settings.button_volume
+        )
 
         # Initialize player and lasers
         self.arsenal = Arsenal(self)
@@ -260,8 +268,39 @@ class AlienInvasion:
             self.ship.moving_right = False
 
             pygame.mouse.set_visible(True)
-
+            self._play_game_over_music()
             print("GAME OVER")
+
+
+    def _play_background_music(self) -> None:
+        """Play continuous background music during gameplay."""
+
+        pygame.mixer.music.stop()
+
+        pygame.mixer.music.load(
+            str(self.settings.background_music)
+        )
+
+        pygame.mixer.music.set_volume(
+            self.settings.music_volume
+        )
+
+        pygame.mixer.music.play(-1)
+
+    def _play_game_over_music(self) -> None:
+        """Play repeating music during the game-over screen."""
+
+        pygame.mixer.music.stop()
+
+        pygame.mixer.music.load(
+            str(self.settings.game_over_music)
+        )
+
+        pygame.mixer.music.set_volume(
+            self.settings.game_over_volume
+        )
+
+        pygame.mixer.music.play(-1)
 
 
     def _start_game(self) -> None:
@@ -283,6 +322,10 @@ class AlienInvasion:
         self.game_active = True
 
         pygame.mouse.set_visible(False)
+
+        # Play button sound and start gameplay music
+        self.button_sound.play()
+        self._play_background_music()
 
 
 
