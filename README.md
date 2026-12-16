@@ -134,3 +134,13 @@ This project demonstrates custom asset integration, object-oriented programming,
 **Final Project Demo:** https://youtu.be/iWQkVW5SOqg
 
 
+## Final Capstone Presentation
+
+### Technical Postmortem Slide Deck
+
+(https://studentcscc-my.sharepoint.com/:p:/g/personal/ahissong1_student_cscc_edu/IQBL120gKK1TQqrasoHzdfYsAQnLbJUBHWNNRrZ6il1ChVI?e=lwHadq)
+
+### Recorded Video Presentation
+
+(https://youtu.be/CYj0zyBH9ww)
+
